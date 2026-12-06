@@ -1,20 +1,24 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="GUNTRA 게임 가이드. 모바일 조작, 슈팅 매치 규칙과 명중 표시, 크레딧 사용법을 알아보세요.">
+<meta name="description" content="GUNTRA game guide: mobile controls, Shooting Match rules, hit markers and how to use credits.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GUNTRA">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="GUNTRA — 게임 가이드">
-<meta property="og:description" content="슈팅 매치 규칙과 명중 표시부터 모바일 조작과 크레딧까지.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="GUNTRA — Game guide">
+<meta property="og:description" content="From Shooting Match rules and hit markers to mobile controls and credits.">
 <meta property="og:url" content="https://jawsrawboy.github.io/guntra/guide.html">
 <meta property="og:image" content="https://jawsrawboy.github.io/guntra/img/og.jpg">
 <link rel="canonical" href="https://jawsrawboy.github.io/guntra/guide.html">
+<link rel="alternate" hreflang="en" href="https://jawsrawboy.github.io/guntra/guide.html">
+<link rel="alternate" hreflang="ko" href="https://jawsrawboy.github.io/guntra/ko/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://jawsrawboy.github.io/guntra/guide.html">
 <link rel="icon" type="image/png" href="img/icon.png">
-<title>GUNTRA — 게임 가이드</title>
+<title>GUNTRA — Game guide</title>
 <style>
   :root {
     --primary: #ff6600;
@@ -100,6 +104,9 @@
   @media (max-width: 640px) {
     .grid, .controls { grid-template-columns: 1fr; gap: 24px; }
     figure { max-width: 240px; margin: 0 auto; }
+    .tile { padding-inline: 16px; }
+    .hero-lead { font-size: 18px; }
+    .jump { gap: 8px; }
   }
   @media (max-width: 419px) {
     .tile { padding-inline: 16px; }
@@ -112,8 +119,9 @@
 <header class="site-header">
   <div class="site-container site-bar">
     <a class="site-brand" href="index.html"><img src="img/icon.png" alt="" width="24" height="24">GUNTRA</a>
-    <nav class="site-menu" aria-label="주요 메뉴">
-      <a href="index.html">홈</a><a href="guide.html" aria-current="page">게임 가이드</a><a href="updates.html">업데이트</a><a href="faq.html">FAQ</a><a href="privacy/index.html">개인정보처리방침</a>
+    <span class="site-lang" role="group" aria-label="Language / 언어"><a href="guide.html" lang="en" hreflang="en" aria-current="true">EN</a><a href="ko/guide.html" lang="ko" hreflang="ko">KO</a></span>
+    <nav class="site-menu" aria-label="Main menu">
+      <a href="index.html">Home</a><a href="guide.html" aria-current="page">Guide</a><a href="updates.html">Updates</a><a href="faq.html">FAQ</a><a href="privacy/index.html">Privacy</a>
     </nav>
   </div>
 </header>
@@ -121,39 +129,39 @@
 <main>
   <section class="tile tile-dark hero" aria-labelledby="guide-title">
     <div class="wrap-text">
-      <h1 id="guide-title">GUNTRA 게임 가이드</h1>
-      <p class="hero-lead">화기를 수집하고 커스터마이징하는 모바일 사격 게임입니다. 첫 조작부터 슈팅 매치의 점수와 명중 표시까지 확인하세요.</p>
-      <nav class="jump" aria-label="가이드 목차">
-        <a href="#match">슈팅 매치 규칙</a>
-        <a href="#hits">명중 표시</a>
-        <a href="#controls">모바일 조작</a>
-        <a href="#modes">게임 모드</a>
-        <a href="#progression">성장과 보상</a>
-        <a href="#faq">자주 묻는 질문</a>
+      <h1 id="guide-title">GUNTRA game guide</h1>
+      <p class="hero-lead">A mobile shooting game about collecting and customizing guns. Learn the basic controls, then how Shooting Match scoring and hit markers work.</p>
+      <nav class="jump" aria-label="Guide contents">
+        <a href="#match">Shooting Match rules</a>
+        <a href="#hits">Hit markers</a>
+        <a href="#controls">Mobile controls</a>
+        <a href="#modes">Game modes</a>
+        <a href="#progression">Progress and rewards</a>
+        <a href="#faq">FAQ</a>
       </nav>
     </div>
   </section>
 
   <section id="match" class="tile tile-parchment" aria-labelledby="match-title">
     <div class="wrap-text">
-      <h2 id="match-title">슈팅 매치 규칙</h2>
-      <p class="section-lead">정해진 표적을 맞혀 사격 위치를 차례로 통과하고, 높은 <strong>히트 팩터</strong>를 노리세요.</p>
+      <h2 id="match-title">Shooting Match rules</h2>
+      <p class="section-lead">Hit the required targets to move through each shooting position in order, and aim for a high <strong>hit factor</strong>.</p>
       <div class="grid">
         <article class="card">
-          <h3>시작부터 종료까지</h3>
+          <h3>From start to finish</h3>
           <ol>
-            <li><strong>사격장 → 슈팅 매치</strong>에서 매치를 고른 뒤 <strong>조준 시작</strong>을 누르세요. 3, 2, 1 카운트다운 뒤 시간이 흐릅니다.</li>
-            <li>현재 위치에서 필요한 명중을 채우면 다음 위치로 자동 이동합니다. 종이 표적은 보통 두 번, 철판 표적은 한 번 맞혀야 합니다.</li>
-            <li>마지막 위치를 완료하거나 제한 시간에 닿으면 해당 스테이지가 끝납니다. 기본 제한은 스테이지당 120초지만 코스에 따라 달라질 수 있습니다. 여러 스테이지가 있는 매치는 마지막 스테이지가 끝나면 결과가 나옵니다.</li>
+            <li>Go to <strong>Shooting Range → Shooting Match</strong>, pick a match and tap <strong>Start aiming</strong>. The clock starts after a 3, 2, 1 countdown.</li>
+            <li>Once you land the hits needed at your current position, you move to the next one automatically. Paper targets usually need two hits; steel targets need one.</li>
+            <li>A stage ends when you clear the last position or hit the time limit. The default limit is 120 seconds per stage, but it can vary by course. In matches with several stages, results appear after the last stage.</li>
           </ol>
         </article>
         <article class="card">
-          <h3>점수 계산</h3>
+          <h3>Scoring</h3>
           <ul>
-            <li>종이 표적은 <strong>A 5점 · C 3점 · D 1점</strong>입니다. 필요 횟수보다 많이 맞히면 그중 점수가 높은 명중만 필요한 수만큼 반영합니다.</li>
-            <li>철판 표적은 <strong>5점</strong>입니다. 채우지 못한 필수 명중은 한 발당 <strong>−10점</strong>, 금지 표적 명중은 같은 표적의 처음 두 발까지 한 발당 <strong>−10점</strong>입니다.</li>
+            <li>Paper targets score <strong>A 5 · C 3 · D 1</strong>. If you hit more times than needed, only your highest-scoring hits count, up to the number required.</li>
+            <li>Steel targets score <strong>5 points</strong>. Each required hit you miss costs <strong>−10</strong>. Hitting a no-shoot target costs <strong>−10</strong> per shot, for up to the first two shots on that target.</li>
           </ul>
-          <p class="score-note"><strong>히트 팩터 = 순점수 ÷ 걸린 시간(초)</strong><br>스테이지마다 득점에서 벌점을 빼되 최소 0점입니다. 여러 스테이지가 있는 매치는 스테이지 순점수의 합을 전체 사격 시간으로 나눕니다.</p>
+          <p class="score-note"><strong>Hit factor = net points ÷ time taken (seconds)</strong><br>For each stage, penalties are subtracted from your points, down to a minimum of 0. In matches with several stages, the total of each stage's net points is divided by your total shooting time.</p>
         </article>
       </div>
     </div>
@@ -161,18 +169,18 @@
 
   <section id="hits" class="tile tile-dark" aria-labelledby="hits-title">
     <div class="wrap-text">
-      <h2 id="hits-title">내가 맞혔는지 확인하는 법</h2>
-      <p class="section-lead">쏜 직후 조준점 근처에 잠깐 뜨는 글자를 보세요. 철판은 점수 글자 대신 소리와 표적의 움직임으로 확인할 수 있습니다.</p>
+      <h2 id="hits-title">How to tell if you hit</h2>
+      <p class="section-lead">Right after you fire, watch for the short text near your aim point. For steel targets, listen for the sound and watch the target move instead.</p>
       <div class="card">
         <dl>
           <dt>A 5 / C 3 / D 1</dt>
-          <dd>종이 표적 명중. 글자는 맞힌 구역, 숫자는 그 구역의 점수입니다.</dd>
-          <dt>철판이 쓰러지며 ‘딩’ 소리</dt>
-          <dd>철판 표적 명중. A·C·D 글자는 뜨지 않습니다.</dd>
-          <dt>빗나감 / 가림 / 표적 밖</dt>
-          <dd>득점으로 인정되지 않은 탄입니다. 각각 표적을 빗나갔거나, 가림막에 막혔거나, 종이 표적의 득점 구역 밖에 맞은 경우입니다.</dd>
-          <dt>금지 · -10점</dt>
-          <dd>맞히면 안 되는 표적에 맞았습니다. 실제 누적 벌점은 상단의 <strong>금지 -N점</strong> 표시에서 확인하세요.</dd>
+          <dd>A paper target hit. The letter is the zone you hit, and the number is that zone's score.</dd>
+          <dt>Steel falls with a “ding”</dt>
+          <dd>A steel target hit. No A, C or D letter appears.</dd>
+          <dt>Miss / Blocked / Off target</dt>
+          <dd>The shot didn't score. It missed the target, was stopped by cover, or hit a paper target outside the scoring zones.</dd>
+          <dt>No-shoot · −10</dt>
+          <dd>You hit a target you shouldn't have. Check your total penalty in the <strong>no-shoot −N</strong> counter at the top.</dd>
         </dl>
       </div>
     </div>
@@ -181,43 +189,43 @@
   <section id="controls" class="tile" aria-labelledby="controls-title">
     <div class="wrap-text controls">
       <div>
-        <h2 id="controls-title">처음 시작하기 · 모바일 조작</h2>
-        <p>앱을 처음 열면 기본 화기를 보유한 상태로 <strong>무기고</strong>에서 시작합니다. <strong>첫 여정</strong>이 보이면 <strong>이동</strong>으로 목표 화면에 가고, 완료 후 <strong>받기</strong>로 다음 단계로 넘어가세요. 메뉴에서 바로 연습하려면 <strong>사격장 → 레인지 사격</strong>을 고르세요.</p>
-        <h3>사격 화면에서</h3>
+        <h2 id="controls-title">Getting started · Mobile controls</h2>
+        <p>The first time you open the app, you start in the <strong>Armory</strong> with a starter gun. When you see <strong>First Journey</strong>, tap <strong>Go</strong> to jump to the goal screen, then tap <strong>Claim</strong> when you finish to move on to the next step. To practice right away from the menu, choose <strong>Shooting Range → Range shooting</strong>.</p>
+        <h3>On the shooting screen</h3>
         <ul>
-          <li><strong>조준:</strong> 사격 화면을 손가락으로 드래그하세요.</li>
-          <li><strong>발사:</strong> 사격 화면을 짧게 탭하거나 발사 버튼을 누르세요.</li>
-          <li><strong>재장전:</strong> 탄약이 떨어지면 화면의 <strong>재장전</strong> 버튼을 누르세요.</li>
+          <li><strong>Aim:</strong> drag your finger across the screen.</li>
+          <li><strong>Fire:</strong> tap the screen briefly or press the fire button.</li>
+          <li><strong>Reload:</strong> when you run out of ammo, press the <strong>Reload</strong> button on screen.</li>
         </ul>
       </div>
       <figure>
-        <img src="img/shot_01_range.jpg" alt="조준 화면과 하단 조작 버튼이 보이는 GUNTRA 레인지 사격" width="720" height="1280" loading="lazy">
-        <figcaption>레인지 사격 화면 예시 (슈팅 매치 화면 아님)</figcaption>
+        <img src="img/shot_01_range.jpg" alt="GUNTRA range shooting with the aiming view and control buttons at the bottom" width="720" height="1280" loading="lazy">
+        <figcaption>Example of the range shooting screen (not Shooting Match)</figcaption>
       </figure>
     </div>
   </section>
 
   <section id="modes" class="tile tile-parchment" aria-labelledby="modes-title">
     <div class="wrap-text">
-      <h2 id="modes-title">게임 모드</h2>
-      <p class="section-lead">사격장에는 레인지, 챌린지, 슈팅 매치가 있습니다. 오버드라이브는 별도 메뉴에서 시작합니다.</p>
+      <h2 id="modes-title">Game modes</h2>
+      <p class="section-lead">The Shooting Range menu has Range, Challenge and Shooting Match. Overdrive starts from its own menu.</p>
       <div class="grid">
-        <article class="card"><h3>레인지 사격</h3><p>사격 환경과 거리를 고르고 원하는 표적을 쏘며 조작을 연습합니다.</p></article>
-        <article class="card"><h3>챌린지 사격</h3><p>여러 표적이 나오는 사격 과제에 도전합니다.</p></article>
-        <article class="card"><h3>슈팅 매치</h3><p>여러 사격 위치를 차례로 통과하며 득점과 시간으로 기록을 겨룹니다.</p></article>
-        <article class="card"><h3>오버드라이브</h3><p>몰려오는 표적의 웨이브와 보스를 상대하는 모드입니다.</p></article>
+        <article class="card"><h3>Range shooting</h3><p>Pick a setting and distance, shoot any target you like and practice the controls.</p></article>
+        <article class="card"><h3>Challenge shooting</h3><p>Take on shooting tasks with multiple targets.</p></article>
+        <article class="card"><h3>Shooting Match</h3><p>Move through several shooting positions in order and compete on score and time.</p></article>
+        <article class="card"><h3>Overdrive</h3><p>Face waves of incoming targets and bosses.</p></article>
       </div>
     </div>
   </section>
 
   <section id="progression" class="tile tile-dark" aria-labelledby="progression-title">
     <div class="wrap-text">
-      <h2 id="progression-title">성장과 보상</h2>
-      <p class="section-lead"><strong>CR(크레딧)</strong>은 새 화기를 구입하거나 보유한 화기를 강화하는 데 쓰는 게임 재화입니다.</p>
+      <h2 id="progression-title">Progress and rewards</h2>
+      <p class="section-lead"><strong>CR (credits)</strong> are the in-game currency you use to buy new guns or upgrade the ones you own.</p>
       <div class="card">
         <ul>
-          <li>사격으로 CR을 얻을 수 있습니다. 시간이 지나며 쌓인 수익은 무기고 상단의 수입 표시를 눌러 받으세요.</li>
-          <li>무기고의 미션에서 다음 목표를 확인하세요. 수익 수령이나 사격 모드 플레이가 미션 목표에 포함될 수 있습니다.</li>
+          <li>You can earn CR by shooting. Income also builds up over time — tap the income display at the top of the Armory to collect it.</li>
+          <li>Check missions in the Armory for your next goals. Collecting income or playing shooting modes can be part of a mission.</li>
         </ul>
       </div>
     </div>
@@ -225,15 +233,15 @@
 
   <section id="faq" class="tile" aria-labelledby="faq-title">
     <div class="wrap-text">
-      <h2 id="faq-title">자주 묻는 질문</h2>
+      <h2 id="faq-title">FAQ</h2>
       <div class="card">
         <dl>
-          <dt>명중 표시가 떴는데 왜 다음 위치로 안 가나요?</dt>
-          <dd>한 번 맞힌 것과 표적을 완료한 것은 다릅니다. 상단의 <strong>표적 N개 남음</strong>을 보세요. 현재 위치에 필요한 명중을 모두 채워야 자동으로 이동합니다.</dd>
-          <dt>‘넘기기’를 누르면 어떻게 되나요?</dt>
-          <dd>한 번 더 누르면 다음 위치로 넘어갑니다. 채우지 못한 명중은 미스로 처리되며, 넘기기를 사용했거나 제한 시간을 초과한 기록은 개인 최고 기록에 반영되지 않습니다.</dd>
-          <dt>빗나갈 때마다 10점씩 깎이나요?</dt>
-          <dd>아니요. 일반 빗나감 자체가 아니라, 스테이지 종료 시 채우지 못한 필수 명중 횟수만큼 미스 벌점이 붙습니다. 빗나간 뒤에 필요한 명중을 채워도 됩니다.</dd>
+          <dt>I saw a hit marker. Why didn't I move to the next position?</dt>
+          <dd>Hitting a target once isn't the same as clearing it. Check <strong>N targets left</strong> at the top. You move on automatically only after landing every hit needed at your current position.</dd>
+          <dt>What does “Skip” do?</dt>
+          <dd>Tap it once more to move to the next position. Any hits you didn't make count as misses, and runs where you skipped or went over the time limit don't count toward your personal best.</dd>
+          <dt>Do I lose 10 points every time I miss?</dt>
+          <dd>No. A normal miss costs nothing by itself. At the end of a stage, you get a miss penalty for each required hit you didn't make. You can still land the needed hits after a miss.</dd>
         </dl>
       </div>
     </div>
@@ -242,9 +250,9 @@
 
 <footer class="site-bottom">
   <div class="site-container">
-    <nav aria-label="하단 메뉴">
-      <a href="index.html">홈</a><a href="guide.html">게임 가이드</a><a href="updates.html">업데이트</a><a href="faq.html">FAQ</a><a href="privacy/index.html">개인정보처리방침</a>
-      <a href="mailto:jawsrawboy@gmail.com">이메일 문의</a><a href="https://www.youtube.com/@jrbworks">YouTube 채널</a>
+    <nav aria-label="Footer menu">
+      <a href="index.html">Home</a><a href="guide.html">Guide</a><a href="updates.html">Updates</a><a href="faq.html">FAQ</a><a href="privacy/index.html">Privacy</a>
+      <a href="mailto:jawsrawboy@gmail.com">Email us</a><a href="https://www.youtube.com/@jrbworks">YouTube channel</a>
     </nav>
     <p>© JRB WORKS</p>
   </div>

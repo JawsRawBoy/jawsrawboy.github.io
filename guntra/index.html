@@ -1,27 +1,31 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="화기를 수집하고 커스터마이징한 뒤 사격장에서 기록에 도전하세요. GUNTRA 안드로이드 비공개 테스터를 모집합니다.">
+<meta name="description" content="Collect and customize guns, then chase your best score on the range. GUNTRA is looking for Android closed testers.">
 <link rel="canonical" href="https://jawsrawboy.github.io/guntra/">
+<link rel="alternate" hreflang="en" href="https://jawsrawboy.github.io/guntra/">
+<link rel="alternate" hreflang="ko" href="https://jawsrawboy.github.io/guntra/ko/">
+<link rel="alternate" hreflang="x-default" href="https://jawsrawboy.github.io/guntra/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GUNTRA">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="GUNTRA — 전술 화기 수집 · 커스터마이징 · 사격">
-<meta property="og:description" content="다양한 화기를 수집·조작·커스터마이징하고 여러 사격장에서 실전 사격 감각을 경험하세요. 비공개 테스터를 모집 중입니다.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="GUNTRA — Collect, customize and shoot">
+<meta property="og:description" content="Collect, handle and customize a wide range of guns and get a feel for real shooting on several ranges. Closed testers wanted.">
 <meta property="og:url" content="https://jawsrawboy.github.io/guntra/">
 <meta property="og:image" content="https://jawsrawboy.github.io/guntra/img/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="GUNTRA 로고와 전술 화기 두 정">
+<meta property="og:image:alt" content="GUNTRA logo with two tactical guns">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GUNTRA — 전술 화기 수집 · 커스터마이징 · 사격">
-<meta name="twitter:description" content="다양한 화기를 수집·조작·커스터마이징하고 여러 사격장에서 실전 사격 감각을 경험하세요.">
+<meta name="twitter:title" content="GUNTRA — Collect, customize and shoot">
+<meta name="twitter:description" content="Collect, handle and customize a wide range of guns and get a feel for real shooting on several ranges.">
 <meta name="twitter:image" content="https://jawsrawboy.github.io/guntra/img/og.jpg">
 <meta name="theme-color" content="#000000">
-<title>GUNTRA — 전술 화기 수집 · 커스터마이징 · 사격</title>
+<title>GUNTRA — Collect, customize and shoot</title>
 <link rel="icon" type="image/png" href="img/icon.png">
 <style>
   :root {
@@ -666,6 +670,22 @@
   .trailer-stage button:hover span { background: var(--primary-hover); }
   .trailer-link { margin: 12px 0 0; text-align: center; }
   @media (min-width: 835px) { .shots-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .shots-grid { max-width: 980px; margin: 0 auto; }
+  .join-steps {
+    max-width: 560px;
+    margin: 0 auto 32px;
+    padding-left: 24px;
+    text-align: left;
+    color: var(--ink-muted-80);
+  }
+  .join-steps li + li { margin-top: 8px; }
+  .inline-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: 3px; }
+  @media (max-width: 640px) {
+    .tile { padding: 48px 16px; }
+    .tile-lead { margin-bottom: 32px; font-size: 18px; }
+    .hero-media { margin-top: 32px; }
+    .shots-grid { max-width: 320px; }
+  }
 </style>
 <link rel="stylesheet" href="site.css">
 </head>
@@ -674,70 +694,69 @@
 <header class="site-header">
   <div class="site-container site-bar">
     <a class="site-brand" href="index.html"><img src="img/icon.png" alt="" width="24" height="24">GUNTRA</a>
-    <nav class="site-menu" aria-label="주요 메뉴">
-      <a href="index.html" aria-current="page">홈</a><a href="guide.html">게임 가이드</a><a href="updates.html">업데이트</a><a href="faq.html">FAQ</a><a href="privacy/index.html">개인정보처리방침</a>
+    <span class="site-lang" role="group" aria-label="Language / 언어"><a href="index.html" lang="en" hreflang="en" aria-current="true">EN</a><a href="ko/index.html" lang="ko" hreflang="ko">KO</a></span>
+    <nav class="site-menu" aria-label="Main menu">
+      <a href="index.html" aria-current="page">Home</a><a href="guide.html">Guide</a><a href="updates.html">Updates</a><a href="faq.html">FAQ</a><a href="privacy/index.html">Privacy</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <!-- 1. 대표 이미지 + 게임 이름 + 한 줄 소개 + 5-1 상단 테스터 참여 -->
-  <section class="tile tile-dark" aria-label="게임 소개">
+  <section class="tile tile-dark" aria-label="About the game">
     <div class="wrap-text">
       <div class="hero-copy">
-        <p class="badge">Android 비공개 테스트</p>
+        <p class="badge">Android closed test</p>
         <h1 class="hero-title">GUNTRA</h1>
-        <p class="hero-lead">모으고, 꾸미고, 사격장에서 기록에 도전하세요.</p>
+        <p class="hero-lead">Collect, customize, and chase your best score on the range.</p>
         <div class="hero-actions">
-          <a class="button-hero" href="https://docs.google.com/forms/d/e/1FAIpQLSd_g0TYqJYqymUZRiBdtusYdHvaEfZB8yZcb4ejUIKklBAmbw/viewform" target="_blank" rel="noopener noreferrer">테스터 참여하기 ↗</a>
-          <a class="text-link-on-dark" href="https://discord.gg/Ma7asUsScs" target="_blank" rel="noopener noreferrer">Discord 참여하기 ↗</a>
-          <a class="text-link-on-dark" href="#trailer">트레일러 보기 ›</a>
+          <a class="button-hero" href="https://docs.google.com/forms/d/e/1FAIpQLSd_g0TYqJYqymUZRiBdtusYdHvaEfZB8yZcb4ejUIKklBAmbw/viewform" target="_blank" rel="noopener noreferrer">Become a tester ↗</a>
+          <a class="text-link-on-dark" href="https://discord.gg/Ma7asUsScs" target="_blank" rel="noopener noreferrer">Join Discord ↗</a>
+          <a class="text-link-on-dark" href="#trailer">Watch the trailer ›</a>
         </div>
-        <p class="caption-note">안드로이드 폰 · Play 스토어 Gmail로 신청하면 비공개 테스트 링크를 보내 드립니다.</p>
+        <p class="caption-note">Android phones only. Sign up with your Play Store Gmail and we'll send you the closed test link.</p>
       </div>
       <div class="hero-media">
-        <img class="hero-image" src="img/hero.jpg" alt="GUNTRA 전술 화기 컬렉션 대표 이미지" width="1024" height="500">
+        <img class="hero-image" src="img/hero.jpg" alt="GUNTRA key art showing the gun collection" width="1024" height="500">
       </div>
     </div>
   </section>
 
-  <section class="platform-strip" aria-label="플랫폼 및 출시 상태">
-    <p><strong>Android</strong> · 비공개 테스트 중</p>
-    <p><strong>PC</strong> · 추후 공개 (일정 미정)</p>
+  <section class="platform-strip" aria-label="Platforms and release status">
+    <p><strong>Android</strong> · In closed testing</p>
+    <p><strong>PC</strong> · Coming later (no date yet)</p>
   </section>
 
-  <!-- 2. 특징 4개 (밝은 면 #ffffff) -->
   <section id="features" class="tile tile-light" aria-labelledby="features-title">
     <div class="wrap-text">
-      <h2 class="tile-heading" id="features-title">주요 특징</h2>
-      <p class="tile-lead">화기의 구조와 조작감, 커스터마이징과 사격장 경험을 한 곳에 담았습니다.</p>
+      <h2 class="tile-heading" id="features-title">What is GUNTRA?</h2>
+      <p class="tile-lead">How guns are built, how they handle, how you customize them, and how they feel on the range — all in one game.</p>
       <div class="features-grid">
         <article class="card">
           <span class="badge">01</span>
-          <h3 class="card-title">정밀 화기 컬렉션</h3>
-          <p>권총, 기관단총, 소총 등 다양한 화기를 수집하고 강화하세요.</p>
+          <h3 class="card-title">Detailed gun collection</h3>
+          <p>Collect and upgrade a wide range of guns, including pistols, SMGs and rifles.</p>
         </article>
 
         <article class="card">
           <span class="badge">02</span>
-          <h3 class="card-title">세부 조작과 파츠 커스텀</h3>
-          <p>화기의 세부 움직임을 살펴보고, 조준경이나 개머리판 같은 부품을 바꾼 뒤 게임 속 조준 화면에서 차이를 확인하세요.</p>
+          <h3 class="card-title">Hands-on handling and parts</h3>
+          <p>Watch how each gun moves up close, swap parts like scopes and stocks, then see the difference through the in-game sights.</p>
         </article>
 
         <article class="card">
           <span class="badge">03</span>
-          <h3 class="card-title">사격 모드</h3>
+          <h3 class="card-title">Shooting modes</h3>
           <ul class="mode-list">
-            <li><span class="mode-strong">레인지 · 챌린지</span> — 사격 환경과 거리를 고르거나 여러 표적이 나오는 과제에 도전하세요.</li>
-            <li><span class="mode-strong">슈팅 매치</span> — 필요한 표적을 맞히고 득점과 시간으로 기록을 겨루세요.</li>
-            <li><span class="mode-strong">오버드라이브</span> — 웨이브와 보스를 돌파하는 하이퍼 사격 모드.</li>
+            <li><span class="mode-strong">Range · Challenge</span> — Pick a setting and distance, or take on tasks with multiple targets.</li>
+            <li><span class="mode-strong">Shooting Match</span> — Hit the required targets and compete on score and time.</li>
+            <li><span class="mode-strong">Overdrive</span> — A hyper shooting mode where you fight through waves and bosses.</li>
           </ul>
         </article>
 
         <article class="card">
           <span class="badge">04</span>
-          <h3 class="card-title">나만의 작업실</h3>
-          <p>작업실 인테리어와 총기 거치대를 꾸며 컬렉션을 전시하고 보상을 모아보세요.</p>
+          <h3 class="card-title">Your own workshop</h3>
+          <p>Decorate your workshop and gun racks, show off your collection and earn rewards.</p>
         </article>
       </div>
     </div>
@@ -745,20 +764,20 @@
 
   <section id="screenshots" class="tile tile-parchment" aria-labelledby="screenshots-title">
     <div class="wrap-wide">
-      <h2 class="tile-heading" id="screenshots-title">게임 스크린샷</h2>
-      <p class="tile-lead">레인지, 철판 표적 코스, 나만의 작업실을 살펴보세요.</p>
+      <h2 class="tile-heading" id="screenshots-title">Screenshots</h2>
+      <p class="tile-lead">Take a look at the range, a steel target course and your workshop.</p>
       <div class="shots-grid">
         <figure class="shot-card">
-          <img src="img/shot_01_range.jpg" alt="GUNTRA 레인지 사격 화면" width="720" height="1280" loading="lazy">
-          <figcaption>레인지 사격</figcaption>
+          <img src="img/shot_01_range.jpg" alt="GUNTRA range shooting screen" width="720" height="1280" loading="lazy">
+          <figcaption>Range shooting</figcaption>
         </figure>
         <figure class="shot-card">
-          <img src="img/shot_05_match.webp" alt="철판 표적과 남은 표적 수가 보이는 슈팅 매치 화면" width="720" height="1280" loading="lazy">
-          <figcaption>슈팅 매치 · 철판 표적 코스</figcaption>
+          <img src="img/shot_05_match.webp" alt="Shooting Match screen with steel targets and the remaining target count" width="720" height="1280" loading="lazy">
+          <figcaption>Shooting Match · Steel target course</figcaption>
         </figure>
         <figure class="shot-card">
-          <img src="img/shot_04_workshop.jpg" alt="GUNTRA 나만의 작업실 화면" width="720" height="1280" loading="lazy">
-          <figcaption>나만의 작업실</figcaption>
+          <img src="img/shot_04_workshop.jpg" alt="GUNTRA workshop screen" width="720" height="1280" loading="lazy">
+          <figcaption>Your workshop</figcaption>
         </figure>
       </div>
     </div>
@@ -766,37 +785,39 @@
 
   <section id="trailer" class="tile tile-dark-2" aria-labelledby="trailer-title">
     <div class="wrap-text">
-      <h2 class="tile-heading" id="trailer-title">공식 트레일러</h2>
-      <p class="tile-lead">재생을 누르면 YouTube 플레이어를 불러옵니다.</p>
+      <h2 class="tile-heading" id="trailer-title">Official trailer</h2>
+      <p class="tile-lead">Press play to load the YouTube player.</p>
       <div class="trailer-stage">
-        <button id="play-trailer" type="button" hidden><span>트레일러 재생</span></button>
+        <button id="play-trailer" type="button" hidden><span>Play trailer</span></button>
         <template id="trailer-player">
-          <iframe title="GUNTRA 공식 트레일러" src="https://www.youtube-nocookie.com/embed/l7EDWdCmeEI?autoplay=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          <iframe title="GUNTRA official trailer" src="https://www.youtube-nocookie.com/embed/l7EDWdCmeEI?autoplay=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
         </template>
       </div>
-      <p class="trailer-link"><a class="text-link-on-dark" href="https://www.youtube.com/watch?v=l7EDWdCmeEI">YouTube에서 트레일러 보기 ↗</a></p>
+      <p class="trailer-link"><a class="text-link-on-dark" href="https://www.youtube.com/watch?v=l7EDWdCmeEI">Watch on YouTube ↗</a></p>
     </div>
   </section>
 
-  <!-- 5 & 5-1. 하단 테스터 참여하기 + Google Play에서 받기 자리 (밝은 면 #ffffff) -->
-  <!-- REPLACE_PLAY_LINK: 출시 URL 확정 후 .button-pearl-play를 <a class="button-pearl-play" href="https://play.google.com/store/apps/details?id=..."> 로 교체하고 .badge 제거 -->
+  <!-- REPLACE_PLAY_LINK: once the store URL is final, add <a class="button-pearl-play" href="https://play.google.com/store/apps/details?id=..."> here. -->
   <section id="download" class="tile tile-light" aria-labelledby="download-title">
     <div class="wrap-text cta-center">
-      <h2 class="tile-heading" id="download-title">비공개 테스트 참여</h2>
-      <p class="tile-lead">Google Play 정식 공개에 앞서 안드로이드 비공개 테스트를 진행 중입니다.</p>
-      <a class="button-hero" href="https://docs.google.com/forms/d/e/1FAIpQLSd_g0TYqJYqymUZRiBdtusYdHvaEfZB8yZcb4ejUIKklBAmbw/viewform" target="_blank" rel="noopener noreferrer">테스터 참여하기 ↗</a>
-      <p class="caption-note">안드로이드 폰 · Play 스토어 Gmail로 신청하면 비공개 테스트 링크를 보내 드립니다.</p>
-      <!-- 공개 출시 후 이 위치에 Google Play 스토어 링크를 추가합니다. -->
+      <h2 class="tile-heading" id="download-title">Join the closed test</h2>
+      <p class="tile-lead">We're running an Android closed test before the public launch on Google Play.</p>
+      <ol class="join-steps">
+        <li>Fill in the tester form with the Gmail address you use for Google Play on your Android phone.</li>
+        <li>When the invite email arrives, open the closed test link with that same Google account.</li>
+        <li>Join the test, then install GUNTRA from Google Play.</li>
+      </ol>
+      <a class="button-hero" href="https://docs.google.com/forms/d/e/1FAIpQLSd_g0TYqJYqymUZRiBdtusYdHvaEfZB8yZcb4ejUIKklBAmbw/viewform" target="_blank" rel="noopener noreferrer">Become a tester ↗</a>
+      <p class="caption-note">Android phones only. Questions about installing? See the <a class="inline-link" href="faq.html">FAQ</a>.</p>
     </div>
   </section>
 </main>
 
-<!-- 6. 하단 (#f5f5f7) -->
 <footer class="site-bottom">
   <div class="site-container">
-    <nav aria-label="하단 메뉴">
-      <a href="index.html">홈</a><a href="guide.html">게임 가이드</a><a href="updates.html">업데이트</a><a href="faq.html">FAQ</a><a href="privacy/index.html">개인정보처리방침</a>
-      <a href="mailto:jawsrawboy@gmail.com">이메일 문의</a><a href="https://www.youtube.com/@jrbworks">YouTube 채널</a><a href="https://discord.gg/Ma7asUsScs" target="_blank" rel="noopener noreferrer">Discord 참여하기</a>
+    <nav aria-label="Footer menu">
+      <a href="index.html">Home</a><a href="guide.html">Guide</a><a href="updates.html">Updates</a><a href="faq.html">FAQ</a><a href="privacy/index.html">Privacy</a>
+      <a href="mailto:jawsrawboy@gmail.com">Email us</a><a href="https://www.youtube.com/@jrbworks">YouTube channel</a><a href="https://discord.gg/Ma7asUsScs" target="_blank" rel="noopener noreferrer">Join Discord</a>
     </nav>
     <p>© JRB WORKS</p>
   </div>
