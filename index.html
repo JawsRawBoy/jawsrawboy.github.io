@@ -3,20 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JRB Works</title>
+<meta name="theme-color" content="#0a0a0b">
+<meta name="description" content="JRB WORKS makes GUNTRA, a mobile game about collecting, customizing and shooting guns.">
+<link rel="canonical" href="https://jawsrawboy.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JRB WORKS — GUNTRA">
+<meta property="og:description" content="Collect, customize, and chase your best score on the range.">
+<meta property="og:url" content="https://jawsrawboy.github.io/">
+<meta property="og:image" content="https://jawsrawboy.github.io/guntra/img/og.jpg">
+<link rel="icon" type="image/png" href="/guntra/img/icon.png">
+<link rel="stylesheet" href="/guntra/site.css">
+<title>JRB WORKS — GUNTRA</title>
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#16140f;color:#ece6dc;font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif}
-  main{text-align:center;padding:24px}
-  h1{font-size:28px;margin:0 0 6px;letter-spacing:.04em}
-  p{color:#a8a096;margin:0 0 20px}
-  a{color:#f2a85a}
+  body { min-height: 100vh; display: grid; grid-template-rows: 1fr auto; background: var(--site-black); color: var(--site-on-dark); }
+  main { display: grid; place-items: center; padding: 48px 20px; }
+  main > div { width: min(100%, 720px); }
+  .studio { margin: 0 0 24px; color: var(--site-muted-dark); font: 600 13px/1.4 var(--site-display); letter-spacing: .28em; text-align: center; }
+  .game {
+    display: block; width: min(100%, 720px); overflow: hidden;
+    border: 1px solid var(--site-line); border-radius: 20px; background: var(--site-night);
+    color: inherit; text-decoration: none; transition: transform .25s ease, border-color .25s ease;
+  }
+  .game:hover { transform: translateY(-4px); border-color: rgba(255, 133, 51, .55); }
+  .game img { display: block; width: 100%; height: auto; }
+  .game div { padding: 20px 24px 24px; }
+  .game h1 { margin: 0 0 4px; font: 700 28px/1.2 var(--site-display); letter-spacing: .08em; }
+  .game p { margin: 0; color: var(--site-muted-dark); }
+  .game span { display: inline-block; margin-top: 12px; color: var(--site-orange-dark); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 20px; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; color: #c7c7cc; text-underline-offset: 4px; }
+  .links a:hover { color: #fff; }
+  footer { padding: 24px; color: var(--site-muted-dark); font-size: 13px; text-align: center; }
 </style>
 </head>
 <body>
 <main>
-<h1>JRB Works</h1>
-<p>GUNTRA</p>
-<a href="/guntra/privacy/">Privacy Policy · 개인정보처리방침</a>
+  <div>
+    <p class="studio">JRB WORKS</p>
+    <a class="game" href="/guntra/">
+      <img src="/guntra/img/hero.jpg" alt="GUNTRA key art" width="1024" height="500">
+      <div>
+        <h1>GUNTRA</h1>
+        <p>Collect, customize, and chase your best score on the range. · Android closed test</p>
+        <span>Visit the game site →</span>
+      </div>
+    </a>
+    <nav class="links" aria-label="Links">
+      <a href="/guntra/ko/" lang="ko">한국어 사이트</a>
+      <a href="/guntra/privacy/">Privacy Policy · 개인정보처리방침</a>
+      <a href="/guntra/faq.html">FAQ &amp; contact</a>
+    </nav>
+  </div>
 </main>
+<footer>© 2026 JRB WORKS</footer>
 </body>
 </html>
