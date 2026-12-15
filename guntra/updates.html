@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0b">
 <meta name="description" content="Changes and known issues in the GUNTRA Android closed test since rc33.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GUNTRA">
@@ -19,24 +20,28 @@
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="stylesheet" href="site.css">
 <title>GUNTRA — Test updates</title>
+<script src="site.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="site-container site-bar">
-    <a class="site-brand" href="index.html"><img src="img/icon.png" alt="" width="24" height="24">GUNTRA</a>
-    <span class="site-lang" role="group" aria-label="Language / 언어"><a href="updates.html" lang="en" hreflang="en" aria-current="true">EN</a><a href="ko/updates.html" lang="ko" hreflang="ko">KO</a></span>
-    <nav class="site-menu" aria-label="Main menu">
+    <a class="site-brand" href="index.html" aria-label="GUNTRA home"><img src="img/icon.png" alt="" width="32" height="32"><span>GUNTRA</span></a>
+    <nav class="site-menu" id="site-menu" aria-label="Main menu">
       <a href="index.html">Home</a><a href="guide.html">Guide</a><a href="updates.html" aria-current="page">Updates</a><a href="faq.html">FAQ</a><a href="privacy/index.html">Privacy</a>
     </nav>
+    <span class="site-lang" role="group" aria-label="Language / 언어"><a href="updates.html" lang="en" hreflang="en" aria-current="true">EN</a><a href="ko/updates.html" lang="ko" hreflang="ko">KO</a></span>
+    <a class="site-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSd_g0TYqJYqymUZRiBdtusYdHvaEfZB8yZcb4ejUIKklBAmbw/viewform" target="_blank" rel="noopener noreferrer">Become a tester</a>
+    <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden><svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Menu</span></button>
   </div>
 </header>
-<main>
+<main id="main">
   <section class="info-hero"><div class="site-container">
     <h1>Test updates</h1>
     <p>Changes and known issues since rc33. To install, follow the steps in your invite email.</p>
   </div></section>
   <div class="info-body"><div class="site-container">
-    <article class="info-card">
+    <article class="info-card" id="rc48">
       <h2>rc48</h2>
       <p class="build-status">Released to Google Play closed testing · latest</p>
       <ul>
@@ -49,7 +54,7 @@
         <li>Known issues: on one rifle a magnifier with its riser overlaps the other sight, and aiming near a mid-boss can crop it.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc47">
       <h2>rc47</h2>
       <p class="build-status">Google Play closed test build (replaced by rc48)</p>
       <ul>
@@ -61,7 +66,7 @@
         <li>Known issue: the app still takes about 13 seconds to start.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc46">
       <h2>rc46</h2>
       <p class="build-status">Google Play closed test build (replaced by rc47)</p>
       <ul>
@@ -72,7 +77,7 @@
         <li>Known issues: shield enemies lose their shield as they appear, and rail parts on one gun can overlap.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc45">
       <h2>rc45</h2>
       <p class="build-status">Google Play closed test build (replaced by rc46)</p>
       <ul>
@@ -84,7 +89,7 @@
         <li>Known issues: shield enemies lose their shield as they appear, and rail parts on one gun can overlap.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc44">
       <h2>rc44</h2>
       <p class="build-status">Google Play closed test build (replaced by rc45)</p>
       <ul>
@@ -100,7 +105,7 @@
       <p class="build-status">Google Play closed test build (replaced by rc44)</p>
       <p>Hotfix: the trial gun window no longer shows an Arcade button. Game content is the same as rc43.</p>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc43">
       <h2>rc43</h2>
       <p class="build-status">Google Play closed test build (replaced by rc43.1)</p>
       <ul>
@@ -112,7 +117,7 @@
         <li>Gun and part quality fixes, real trademarks removed from gun markings, and the light theme gives the home room a daytime look.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc42">
       <h2>rc42</h2>
       <p class="build-status">Google Play closed test build (replaced by rc43)</p>
       <ul>
@@ -123,7 +128,7 @@
         <li>Rail attachments removed from one pistol.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc41">
       <h2>rc41</h2>
       <p class="build-status">Google Play closed test build (replaced by rc42)</p>
       <ul>
@@ -133,7 +138,7 @@
         <li>Colour versions of parts no longer show the base part through them.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc40">
       <h2>rc40</h2>
       <p class="build-status">Google Play closed test build (replaced by rc41)</p>
       <ul>
@@ -143,7 +148,7 @@
         <li>Known issue: the supply item window does not close with the back key (tap outside it).</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc39">
       <h2>rc39</h2>
       <p class="build-status">Released to testers (replaced by rc40)</p>
       <ul>
@@ -155,7 +160,7 @@
         <li>Known issues: lights can't be fitted to the GT-19 yet, and the first back press after opening the app may not respond.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc38">
       <h2>rc38</h2>
       <p class="build-status">Google Play closed test build (replaced by a newer build)</p>
       <ul>
@@ -166,16 +171,16 @@
         <li>Shooting Match hit markers now fill in the zones you hit.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc37">
       <h2>rc37</h2>
       <p class="build-status">Google Play closed test build (replaced by rc38)</p>
       <p>Fixes the rc36 issue where buttons such as reload and rearrange disappeared on the shooting range. Game content is the same as rc36.</p>
-    </article>    <article class="info-card">
+    </article>    <article class="info-card" id="rc36">
       <h2>rc36</h2>
       <p class="build-status">Released to testers · shooting buttons could disappear (fixed in rc37)</p>
       <p>Fixes the rc35 issue where the Android app would not start. Game content is the same as rc35.</p>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc35">
       <h2>rc35</h2>
       <p class="build-status">Released to testers · known app startup error</p>
       <ul>
@@ -183,12 +188,12 @@
         <li>Polished the workbench tab and parts screen on phones, and improved the range setting picker on tablets.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc34">
       <h2>rc34</h2>
       <p class="build-status">Released to testers</p>
       <p>Cleaned up the parts data included in the game. We're still checking on tablets whether saves from earlier versions carry over.</p>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc33">
       <h2>rc33</h2>
       <p class="build-status">Google Play closed test build</p>
       <ul>
@@ -200,12 +205,28 @@
   </div></div>
 </main>
 <footer class="site-bottom">
-  <div class="site-container">
-    <nav aria-label="Footer menu">
-      <a href="index.html">Home</a><a href="guide.html">Guide</a><a href="updates.html">Updates</a><a href="faq.html">FAQ</a><a href="privacy/index.html">Privacy</a>
-      <a href="mailto:jawsrawboy@gmail.com">Email us</a><a href="https://www.youtube.com/@jrbworks">YouTube channel</a>
+  <div class="site-container footer-grid">
+    <div class="footer-brand">
+      <a class="site-brand" href="index.html" aria-label="GUNTRA home"><img src="img/icon.png" alt="" width="32" height="32"><span>GUNTRA</span></a>
+      <p>Collect, customize, and chase your best score on the range.</p>
+      <div class="social-row" role="group" aria-label="GUNTRA on social media">
+        <a href="https://discord.gg/Ma7asUsScs" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><circle cx="9" cy="10.5" r="1" fill="currentColor"/><circle cx="15" cy="10.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.youtube.com/@jrbworks" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a>
+        <a href="mailto:jawsrawboy@gmail.com" aria-label="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+      </div>
+    </div>
+    <nav class="footer-col" aria-label="Footer menu">
+      <h2>Game</h2>
+      <ul><li><a href="index.html">Home</a></li><li><a href="guide.html">Guide</a></li><li><a href="updates.html">Updates</a></li><li><a href="faq.html">FAQ</a></li><li><a href="privacy/index.html">Privacy Policy</a></li></ul>
     </nav>
-    <p>© JRB WORKS</p>
+    <div class="footer-col">
+      <h2>Community</h2>
+      <ul><li><a href="https://discord.gg/Ma7asUsScs" target="_blank" rel="noopener noreferrer">Discord</a></li><li><a href="https://www.youtube.com/@jrbworks" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSd_g0TYqJYqymUZRiBdtusYdHvaEfZB8yZcb4ejUIKklBAmbw/viewform" target="_blank" rel="noopener noreferrer">Become a tester</a></li><li><a href="mailto:jawsrawboy@gmail.com">Email us</a></li></ul>
+    </div>
+  </div>
+  <div class="site-container footer-legal">
+    <p>© 2026 JRB WORKS</p>
+    <p>Android closed test · PC coming later</p>
   </div>
 </footer>
 </body>

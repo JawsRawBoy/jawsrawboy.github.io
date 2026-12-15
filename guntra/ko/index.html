@@ -11,6 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GUNTRA">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="GUNTRA — 전술 화기 수집 · 커스터마이징 · 사격">
 <meta property="og:description" content="다양한 화기를 수집·조작·커스터마이징하고 여러 사격장에서 실전 사격 감각을 경험하세요. 비공개 테스터를 모집 중입니다.">
 <meta property="og:url" content="https://jawsrawboy.github.io/guntra/ko/">
@@ -23,814 +24,291 @@
 <meta name="twitter:title" content="GUNTRA — 전술 화기 수집 · 커스터마이징 · 사격">
 <meta name="twitter:description" content="다양한 화기를 수집·조작·커스터마이징하고 여러 사격장에서 실전 사격 감각을 경험하세요.">
 <meta name="twitter:image" content="https://jawsrawboy.github.io/guntra/img/og.jpg">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0a0a0b">
 <title>GUNTRA — 전술 화기 수집 · 커스터마이징 · 사격</title>
 <link rel="icon" type="image/png" href="../img/icon.png">
-<style>
-  :root {
-    --primary: #ff6600;
-    --primary-hover: #e05800;
-    --primary-focus: #ff7a1a;
-    --primary-on-dark: #ff8533;
-    --ink: #1d1d1f;
-    --body: #1d1d1f;
-    --body-on-dark: #ffffff;
-    --body-muted: #cccccc;
-    --ink-muted-80: #333333;
-    --ink-muted-48: #7a7a7a;
-    --divider-soft: #f0f0f0;
-    --hairline: #e0e0e0;
-    --canvas: #ffffff;
-    --canvas-parchment: #f5f5f7;
-    --surface-pearl: #fafafc;
-    --surface-tile-1: #272729;
-    --surface-tile-2: #2a2a2c;
-    --surface-tile-3: #252527;
-    --surface-black: #000000;
-    --on-primary: #ffffff;
-    --on-dark: #ffffff;
-
-    --rounded-none: 0px;
-    --rounded-xs: 3px;
-    --rounded-sm: 6px;
-    --rounded-md: 8px;
-    --rounded-lg: 10px;
-    --rounded-xl: 12px;
-
-    --font-display: "Pretendard", "SF Pro Display", system-ui, -apple-system, sans-serif;
-    --font-text: "Pretendard", "SF Pro Text", system-ui, -apple-system, sans-serif;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    background-color: var(--canvas);
-    color: var(--ink);
-  }
-
-  body {
-    margin: 0;
-    background-color: var(--canvas);
-    color: var(--ink);
-    font-family: var(--font-text);
-    font-size: 17px;
-    font-weight: 400;
-    line-height: 1.6;
-    letter-spacing: -0.01em;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  img {
-    display: block;
-    max-width: 100%;
-  }
-
-  /* Global Nav (#000000, height 48px) */
-  .global-nav {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background-color: var(--surface-black);
-    color: var(--on-dark);
-    border-radius: var(--rounded-none);
-    min-height: 48px;
-  }
-
-  .nav-inner {
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 0 24px;
-    min-height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-display);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--on-dark);
-    min-height: 44px;
-  }
-
-  .brand img {
-    width: 24px;
-    height: 24px;
-    border-radius: var(--rounded-sm);
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    flex-wrap: wrap;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.0;
-    letter-spacing: 0;
-    color: var(--body-muted);
-  }
-
-  .nav-links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 4px;
-    border: 2px solid transparent;
-    border-radius: var(--rounded-sm);
-    transition: color 0.15s ease;
-  }
-
-  .nav-links a:hover {
-    color: var(--on-dark);
-  }
-
-  .nav-links a:focus-visible {
-    outline: none;
-    border: 2px solid var(--primary-focus);
-  }
-
-  /* Full-width alternating tiles (rounded: 0px, gap: 0px, padding: 80px) */
-  .tile {
-    width: 100%;
-    border-radius: var(--rounded-none);
-    padding: 80px 24px;
-  }
-
-  .tile-dark {
-    background-color: var(--surface-tile-1);
-    color: var(--on-dark);
-  }
-
-  .tile-dark-2 {
-    background-color: var(--surface-tile-2);
-    color: var(--on-dark);
-  }
-
-  .tile-light {
-    background-color: var(--canvas);
-    color: var(--ink);
-  }
-
-  .tile-parchment {
-    background-color: var(--canvas-parchment);
-    color: var(--ink);
-  }
-
-  .wrap-text {
-    max-width: 980px;
-    margin: 0 auto;
-  }
-
-  .wrap-wide {
-    max-width: 1440px;
-    margin: 0 auto;
-  }
-
-  /* Typography scale */
-  .hero-title {
-    margin: 0 0 12px;
-    font-family: var(--font-display);
-    font-size: 56px;
-    font-weight: 600;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    color: var(--on-dark);
-  }
-
-  .hero-lead {
-    margin: 0 auto;
-    max-width: 680px;
-    font-family: var(--font-display);
-    font-size: 28px;
-    font-weight: 400;
-    line-height: 1.3;
-    letter-spacing: -0.005em;
-    color: var(--body-muted);
-  }
-
-  .tile-heading {
-    margin: 0 0 12px;
-    font-family: var(--font-display);
-    font-size: 40px;
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-    text-align: center;
-  }
-
-  .tile-lead {
-    margin: 0 auto 48px;
-    max-width: 680px;
-    font-family: var(--font-display);
-    font-size: 21px;
-    font-weight: 400;
-    line-height: 1.4;
-    text-align: center;
-  }
-
-  .tile-dark .tile-lead,
-  .tile-dark-2 .tile-lead {
-    color: var(--body-muted);
-  }
-
-  .tile-light .tile-lead,
-  .tile-parchment .tile-lead {
-    color: var(--ink-muted-80);
-  }
-
-  /* Hero section */
-  .hero-copy {
-    text-align: center;
-  }
-
-  .hero-actions {
-    margin-top: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-
-  /* Buttons (DESIGN.md tokens + distinct hover vs focus) */
-  .button-hero {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 52px;
-    padding: 16px 30px;
-    background-color: var(--primary);
-    color: var(--on-primary);
-    border: 2px solid transparent;
-    border-radius: var(--rounded-lg);
-    font-family: var(--font-text);
-    font-size: 18px;
-    font-weight: 500;
-    line-height: 1.0;
-    letter-spacing: 0;
-    transition: background-color 0.15s ease, transform 0.1s ease;
-  }
-
-  .button-hero:hover {
-    background-color: var(--primary-hover);
-  }
-
-  .button-hero:focus-visible {
-    outline: none;
-    background-color: var(--primary);
-    border: 2px solid var(--primary-focus);
-  }
-
-  .button-hero:active {
-    background-color: var(--primary-hover);
-    transform: scale(0.97);
-  }
-
-  .text-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 8px;
-    color: var(--primary);
-    border: 2px solid transparent;
-    border-radius: var(--rounded-md);
-    font-size: 17px;
-    font-weight: 400;
-  }
-
-  .text-link:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  .text-link:focus-visible {
-    outline: none;
-    border: 2px solid var(--primary-focus);
-  }
-
-  .text-link-on-dark {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 8px;
-    color: var(--primary-on-dark);
-    border: 2px solid transparent;
-    border-radius: var(--rounded-md);
-    font-size: 17px;
-    font-weight: 400;
-  }
-
-  .text-link-on-dark:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  .text-link-on-dark:focus-visible {
-    outline: none;
-    border: 2px solid var(--primary-focus);
-  }
-
-  .caption-note {
-    margin: 16px 0 0;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.5;
-    letter-spacing: -0.005em;
-  }
-
-  .tile-dark .caption-note {
-    color: var(--body-muted);
-  }
-
-  .tile-light .caption-note {
-    color: var(--ink-muted-80);
-  }
-
-  /* Hero Product Image (ONLY shadow in page for grounded product) */
-  .hero-media {
-    margin-top: 48px;
-  }
-
-  .hero-image {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1024 / 500;
-    object-fit: cover;
-    border-radius: var(--rounded-md);
-    box-shadow: 3px 5px 30px 0 rgba(0, 0, 0, 0.22);
-  }
-
-  /* Features 2x2 Grid (card: #ffffff, hairline 1px, rounded: 12px, padding: 24px) */
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .card {
-    background-color: var(--canvas);
-    color: var(--ink);
-    border: 1px solid var(--hairline);
-    border-radius: var(--rounded-xl);
-    padding: 24px;
-  }
-
-  .badge {
-    display: inline-block;
-    padding: 2px 6px;
-    background-color: var(--canvas-parchment);
-    color: var(--ink-muted-80);
-    border-radius: var(--rounded-xs);
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.4;
-    letter-spacing: 0;
-  }
-
-  .card-title {
-    margin: 12px 0 8px;
-    font-family: var(--font-display);
-    font-size: 21px;
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: 0;
-    color: var(--ink);
-  }
-
-  .card p {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 400;
-    line-height: 1.6;
-    letter-spacing: -0.01em;
-    color: var(--ink-muted-80);
-  }
-
-  .mode-list {
-    margin: 0;
-    padding-left: 18px;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--ink-muted-80);
-  }
-
-  .mode-list li + li {
-    margin-top: 8px;
-  }
-
-  .mode-strong {
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  /* Screenshots 4-col grid (card 12px -> image 8px) */
-  .shots-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .shot-card {
-    margin: 0;
-    background-color: var(--canvas);
-    border: 1px solid var(--hairline);
-    border-radius: var(--rounded-xl);
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .shot-card img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 9 / 16;
-    object-fit: cover;
-    border-radius: var(--rounded-md);
-    background-color: var(--surface-black);
-  }
-
-  .shot-card figcaption {
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: -0.005em;
-    color: var(--ink);
-    text-align: center;
-  }
-
-  /* Trailer flat black stage (rounded: 12px, zero gradient) */
-  .trailer-stage {
-    aspect-ratio: 16 / 9;
-    width: 100%;
-    background-color: var(--surface-black);
-    border-radius: var(--rounded-xl);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 24px;
-    gap: 12px;
-  }
-
-  .trailer-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: var(--rounded-lg);
-    background-color: var(--surface-tile-1);
-    color: var(--primary-on-dark);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .trailer-title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 21px;
-    font-weight: 600;
-    color: var(--on-dark);
-  }
-
-  .trailer-desc {
-    margin: 0;
-    font-size: 14px;
-    color: var(--body-muted);
-  }
-
-  /* Tester & Play CTA Tile */
-  .cta-center {
-    text-align: center;
-  }
-
-  .cta-divider {
-    width: 100%;
-    max-width: 320px;
-    height: 1px;
-    background-color: var(--divider-soft);
-    margin: 32px auto;
-  }
-
-  .button-pearl-play {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    min-height: 44px;
-    padding: 12px 22px;
-    background-color: var(--surface-pearl);
-    color: var(--ink-muted-80);
-    border: 1px solid var(--hairline);
-    border-radius: var(--rounded-md);
-    font-family: var(--font-text);
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.0;
-    cursor: default;
-    user-select: none;
-  }
-
-  .button-pearl-play svg {
-    flex-shrink: 0;
-    color: var(--primary);
-  }
-
-  /* Footer (canvas-parchment #f5f5f7, padding 64px, links 15px / 2.2) */
-  .site-footer {
-    background-color: var(--canvas-parchment);
-    color: var(--ink-muted-80);
-    border-radius: var(--rounded-none);
-    padding: 64px 24px;
-  }
-
-  .footer-inner {
-    max-width: 980px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 24px;
-  }
-
-  .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 24px;
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 2.2;
-  }
-
-  .footer-links a {
-    color: var(--primary);
-    border: 2px solid transparent;
-    border-radius: var(--rounded-xs);
-    padding: 2px 4px;
-  }
-
-  .footer-links a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  .footer-links a:focus-visible {
-    outline: none;
-    border: 2px solid var(--primary-focus);
-  }
-
-  .footer-copy {
-    margin: 0;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.4;
-    color: var(--ink-muted-48);
-  }
-
-  /* Responsive breakpoints per DESIGN.md */
-  @media (max-width: 1068px) {
-    .hero-title {
-      font-size: 40px;
-    }
-    .shots-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 834px) {
-    .shots-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 640px) {
-    .hero-title {
-      font-size: 34px;
-    }
-    .hero-lead {
-      font-size: 21px;
-    }
-    .tile-heading {
-      font-size: 32px;
-    }
-    .features-grid,
-    .shots-grid {
-      grid-template-columns: 1fr;
-    }
-    .button-hero,
-    .button-pearl-play {
-      width: 100%;
-    }
-    .footer-inner {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
-
-  @media (max-width: 419px) {
-    .tile {
-      padding: 48px 16px;
-    }
-    .hero-title {
-      font-size: 28px;
-    }
-  }
-  .hero-copy .badge { margin-bottom: 12px; }
-  .button-hero, .button-hero:focus-visible { color: #1d1d1f; }
-  .platform-strip { background: var(--canvas-parchment); padding: 24px; text-align: center; }
-  .platform-strip p { margin: 0; }
-  .trailer-stage { padding: 0; overflow: hidden; background: #000 url("../img/hero.jpg") center / cover no-repeat; }
-  .trailer-stage iframe { width: 100%; height: 100%; border: 0; }
-  .trailer-stage button {
-    width: 100%; height: 100%; border: 0; background: transparent;
-    color: #1d1d1f; font: 600 17px/1.4 var(--font-text); cursor: pointer;
-  }
-  .trailer-stage button:focus-visible { outline-offset: -4px; }
-  .trailer-stage button span { display: inline-block; padding: 12px 22px; background: var(--primary); border-radius: 8px; }
-  .trailer-stage button:hover span { background: var(--primary-hover); }
-  .trailer-link { margin: 12px 0 0; text-align: center; }
-  @media (min-width: 835px) { .shots-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .shots-grid { max-width: 980px; margin: 0 auto; }
-  .join-steps {
-    max-width: 560px;
-    margin: 0 auto 32px;
-    padding-left: 24px;
-    text-align: left;
-    color: var(--ink-muted-80);
-  }
-  .join-steps li + li { margin-top: 8px; }
-  .inline-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: 3px; }
-  @media (max-width: 640px) {
-    .tile { padding: 48px 16px; }
-    .tile-lead { margin-bottom: 32px; font-size: 18px; }
-    .hero-media { margin-top: 32px; }
-    .shots-grid { max-width: 320px; }
-  }
-</style>
+<link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preload" href="../img/hero.jpg" as="image">
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../home.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "GUNTRA",
+  "url": "https://jawsrawboy.github.io/guntra/ko/",
+  "inLanguage": ["ko", "en"],
+  "description": "다양한 화기를 수집·조작·커스터마이징하고 여러 사격장에서 실전 사격 감각을 경험하세요.",
+  "image": "https://jawsrawboy.github.io/guntra/img/og.jpg",
+  "screenshot": [
+    "https://jawsrawboy.github.io/guntra/img/shot_01_range.jpg",
+    "https://jawsrawboy.github.io/guntra/img/shot_02_customize.jpg",
+    "https://jawsrawboy.github.io/guntra/img/shot_04_workshop.jpg"
+  ],
+  "genre": ["Shooter", "Simulation"],
+  "gamePlatform": "Android",
+  "operatingSystem": "Android",
+  "applicationCategory": "Game",
+  "author": { "@type": "Organization", "name": "JRB WORKS" },
+  "publisher": { "@type": "Organization", "name": "JRB WORKS" },
+  "sameAs": ["https://www.youtube.com/@jrbworks", "https://discord.gg/Ma7asUsScs"]
+}
+</script>
+<script src="../site.js" defer></script>
 </head>
-<body>
+<body class="home">
 
+<a class="skip-link" href="#main">본문 바로가기</a>
 <header class="site-header">
   <div class="site-container site-bar">
-    <a class="site-brand" href="index.html"><img src="../img/icon.png" alt="" width="24" height="24">GUNTRA</a>
-    <span class="site-lang" role="group" aria-label="언어 / Language"><a href="../index.html" lang="en" hreflang="en">EN</a><a href="index.html" lang="ko" hreflang="ko" aria-current="true">KO</a></span>
-    <nav class="site-menu" aria-label="주요 메뉴">
-      <a href="index.html" aria-current="page">홈</a><a href="guide.html">게임 가이드</a><a href="updates.html">업데이트</a><a href="faq.html">FAQ</a><a href="privacy/index.html">개인정보처리방침</a>
+    <a class="site-brand" href="../ko/index.html" aria-label="GUNTRA 홈"><img src="../img/icon.png" alt="" width="32" height="32"><span>GUNTRA</span></a>
+    <nav class="site-menu" id="site-menu" aria-label="주요 메뉴">
+      <a href="../ko/index.html" aria-current="page">홈</a><a href="../ko/guide.html">게임 가이드</a><a href="../ko/updates.html">업데이트</a><a href="../ko/faq.html">FAQ</a><a href="../ko/privacy/index.html">개인정보처리방침</a>
     </nav>
+    <span class="site-lang" role="group" aria-label="언어 / Language"><a href="../index.html" lang="en" hreflang="en">EN</a><a href="../ko/index.html" lang="ko" hreflang="ko" aria-current="true">KO</a></span>
+    <a class="site-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSd_g0TYqJYqymUZRiBdtusYdHvaEfZB8yZcb4ejUIKklBAmbw/viewform" target="_blank" rel="noopener noreferrer">테스터 신청</a>
+    <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden><svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">메뉴</span></button>
   </div>
 </header>
 
-<main id="top">
-  <!-- 1. 대표 이미지 + 게임 이름 + 한 줄 소개 + 5-1 상단 테스터 참여 -->
-  <section class="tile tile-dark" aria-label="게임 소개">
-    <div class="wrap-text">
-      <div class="hero-copy">
-        <p class="badge">Android 비공개 테스트</p>
-        <h1 class="hero-title">GUNTRA</h1>
-        <p class="hero-lead">모으고, 꾸미고, 사격장에서 기록에 도전하세요.</p>
-        <div class="hero-actions">
-          <a class="button-hero" href="https://docs.google.com/forms/d/e/1FAIpQLSd_g0TYqJYqymUZRiBdtusYdHvaEfZB8yZcb4ejUIKklBAmbw/viewform" target="_blank" rel="noopener noreferrer">테스터 참여하기 ↗</a>
-          <a class="text-link-on-dark" href="https://discord.gg/Ma7asUsScs" target="_blank" rel="noopener noreferrer">Discord 참여하기 ↗</a>
-          <a class="text-link-on-dark" href="#trailer">트레일러 보기 ›</a>
+<main id="main">
+  <!-- 히어로 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg"><img src="../img/hero.jpg" alt="GUNTRA 대표 이미지: 전술 소총 두 정 사이의 GUNTRA 로고" width="1024" height="500" fetchpriority="high"></div>
+    <div class="wrap hero-content">
+      <p class="hero-badge"><span class="pulse" aria-hidden="true"></span>Android 비공개 테스트 · 테스터 모집 중</p>
+      <h1 class="hero-title" id="hero-title"><span class="sr-only">GUNTRA: </span>모으고, 꾸미고, 사격장에서 기록에 도전하세요.</h1>
+      <div class="hero-actions">
+        <a class="btn btn--lg" href="https://docs.google.com/forms/d/e/1FAIpQLSd_g0TYqJYqymUZRiBdtusYdHvaEfZB8yZcb4ejUIKklBAmbw/viewform" target="_blank" rel="noopener noreferrer">테스터 참여하기 <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--lg btn--ghost" href="#trailer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>트레일러 보기</a>
+      </div>
+      <p class="hero-note">안드로이드 폰 전용 · Play 스토어 Gmail로 신청하면 비공개 테스트 링크를 보내 드립니다.</p>
+      <ul class="platforms" aria-label="플랫폼 및 출시 상태">
+        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.4.4 0 00-.7-.4l-1.86 3.22a11.4 11.4 0 00-9.76 0L5.26 5.9a.4.4 0 00-.7.4L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg><strong>Android</strong> 비공개 테스트 중</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><strong>PC</strong> 추후 공개 (일정 미정)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 주요 특징 -->
+  <section id="features" class="section" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">About GUNTRA</p>
+        <h2 class="section-title" id="features-title">화기에 집중한 게임</h2>
+        <p class="section-lead">화기의 구조와 조작감, 커스터마이징과 사격장 경험을 한 곳에 담았습니다.</p>
+      </div>
+
+      <article class="feature">
+        <div class="feature-media reveal"><img src="../img/shot_03_inspect.jpg" alt="장전 손잡이 당기기, 탄창 분리, 탄창 재우기 버튼이 있는 소총 살펴보기 화면" width="720" height="1280" loading="lazy"></div>
+        <div class="feature-text reveal reveal-d1">
+          <p class="feature-num">01</p>
+          <h3 class="feature-title">정밀 화기 컬렉션</h3>
+          <p>권총, 기관단총, 소총 등 다양한 화기를 수집하고 강화하세요. 장전 손잡이를 당기고 탄창을 빼 보며 화기의 세부 움직임을 가까이서 살펴볼 수 있습니다.</p>
+          <ul class="tags"><li>권총</li><li>기관단총</li><li>소총</li></ul>
         </div>
-        <p class="caption-note">안드로이드 폰 · Play 스토어 Gmail로 신청하면 비공개 테스트 링크를 보내 드립니다.</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-media reveal"><img src="../img/shot_02_customize.jpg" alt="소총과 조준기·손잡이 등 부품 목록이 보이는 커스텀 화면" width="720" height="1280" loading="lazy"></div>
+        <div class="feature-text reveal reveal-d1">
+          <p class="feature-num">02</p>
+          <h3 class="feature-title">세부 조작과 파츠 커스텀</h3>
+          <p>조준경, 개머리판, 손잡이 같은 부품을 바꾼 뒤 게임 속 조준 화면에서 차이를 직접 확인하세요.</p>
+          <ul class="tags"><li>조준경</li><li>개머리판</li><li>손잡이</li></ul>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-media reveal"><img src="../img/shot_04_workshop.jpg" alt="꾸며진 방과 총기 거치대가 있는 나만의 작업실 화면" width="720" height="1280" loading="lazy"></div>
+        <div class="feature-text reveal reveal-d1">
+          <p class="feature-num">03</p>
+          <h3 class="feature-title">나만의 작업실</h3>
+          <p>작업실 인테리어와 총기 거치대를 꾸며 컬렉션을 전시하고 보상을 모아 보세요.</p>
+          <ul class="tags"><li>인테리어</li><li>컬렉션 전시</li><li>보상</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 게임 모드 -->
+  <section id="modes" class="section section--alt" aria-labelledby="modes-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Game modes</p>
+        <h2 class="section-title" id="modes-title">세 가지 사격 모드</h2>
+        <p class="section-lead">차분한 사격장 연습부터 웨이브와 보스를 돌파하는 전투까지.</p>
       </div>
-      <div class="hero-media">
-        <img class="hero-image" src="../img/hero.jpg" alt="GUNTRA 전술 화기 컬렉션 대표 이미지" width="1024" height="500">
+      <div class="modes">
+        <article class="mode-card reveal">
+          <div class="mode-visual"><img src="../img/shot_01_range.jpg" alt="" width="720" height="1280" loading="lazy"></div>
+          <div class="mode-body">
+            <p class="mode-tag">Practice</p>
+            <h3>레인지 · 챌린지</h3>
+            <p>사격 환경과 거리를 고르거나 여러 표적이 나오는 과제에 도전하세요.</p>
+          </div>
+        </article>
+        <article class="mode-card reveal reveal-d1">
+          <div class="mode-visual"><img src="../img/shot_05_match.webp" alt="" width="720" height="1280" loading="lazy"></div>
+          <div class="mode-body">
+            <p class="mode-tag">Compete</p>
+            <h3>슈팅 매치</h3>
+            <p>필요한 표적을 맞히고 득점과 시간으로 기록을 겨루세요.</p>
+          </div>
+        </article>
+        <article class="mode-card reveal reveal-d2">
+          <div class="mode-visual mode-visual--overdrive" aria-hidden="true"><span>OVERDRIVE</span></div>
+          <div class="mode-body">
+            <p class="mode-tag">Action</p>
+            <h3>오버드라이브</h3>
+            <p>웨이브와 보스를 돌파하는 하이퍼 사격 모드.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="platform-strip" aria-label="플랫폼 및 출시 상태">
-    <p><strong>Android</strong> · 비공개 테스트 중</p>
-    <p><strong>PC</strong> · 추후 공개 (일정 미정)</p>
-  </section>
-
-  <!-- 2. 특징 4개 (밝은 면 #ffffff) -->
-  <section id="features" class="tile tile-light" aria-labelledby="features-title">
-    <div class="wrap-text">
-      <h2 class="tile-heading" id="features-title">주요 특징</h2>
-      <p class="tile-lead">화기의 구조와 조작감, 커스터마이징과 사격장 경험을 한 곳에 담았습니다.</p>
-      <div class="features-grid">
-        <article class="card">
-          <span class="badge">01</span>
-          <h3 class="card-title">정밀 화기 컬렉션</h3>
-          <p>권총, 기관단총, 소총 등 다양한 화기를 수집하고 강화하세요.</p>
-        </article>
-
-        <article class="card">
-          <span class="badge">02</span>
-          <h3 class="card-title">세부 조작과 파츠 커스텀</h3>
-          <p>화기의 세부 움직임을 살펴보고, 조준경이나 개머리판 같은 부품을 바꾼 뒤 게임 속 조준 화면에서 차이를 확인하세요.</p>
-        </article>
-
-        <article class="card">
-          <span class="badge">03</span>
-          <h3 class="card-title">사격 모드</h3>
-          <ul class="mode-list">
-            <li><span class="mode-strong">레인지 · 챌린지</span> — 사격 환경과 거리를 고르거나 여러 표적이 나오는 과제에 도전하세요.</li>
-            <li><span class="mode-strong">슈팅 매치</span> — 필요한 표적을 맞히고 득점과 시간으로 기록을 겨루세요.</li>
-            <li><span class="mode-strong">오버드라이브</span> — 웨이브와 보스를 돌파하는 하이퍼 사격 모드.</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <span class="badge">04</span>
-          <h3 class="card-title">나만의 작업실</h3>
-          <p>작업실 인테리어와 총기 거치대를 꾸며 컬렉션을 전시하고 보상을 모아보세요.</p>
-        </article>
+  <!-- 스크린샷 -->
+  <section id="screenshots" class="section" aria-labelledby="screenshots-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Gallery</p>
+        <h2 class="section-title" id="screenshots-title">게임 스크린샷</h2>
+        <p class="section-lead">스크린샷을 누르면 크게 볼 수 있습니다.</p>
       </div>
     </div>
-  </section>
-
-  <section id="screenshots" class="tile tile-parchment" aria-labelledby="screenshots-title">
-    <div class="wrap-wide">
-      <h2 class="tile-heading" id="screenshots-title">게임 스크린샷</h2>
-      <p class="tile-lead">레인지, 철판 표적 코스, 나만의 작업실을 살펴보세요.</p>
-      <div class="shots-grid">
-        <figure class="shot-card">
-          <img src="../img/shot_01_range.jpg" alt="GUNTRA 레인지 사격 화면" width="720" height="1280" loading="lazy">
-          <figcaption>레인지 사격</figcaption>
-        </figure>
-        <figure class="shot-card">
-          <img src="../img/shot_05_match.webp" alt="철판 표적과 남은 표적 수가 보이는 슈팅 매치 화면" width="720" height="1280" loading="lazy">
-          <figcaption>슈팅 매치 · 철판 표적 코스</figcaption>
-        </figure>
-        <figure class="shot-card">
-          <img src="../img/shot_04_workshop.jpg" alt="GUNTRA 나만의 작업실 화면" width="720" height="1280" loading="lazy">
-          <figcaption>나만의 작업실</figcaption>
-        </figure>
+    <div class="gallery reveal">
+      <ul class="gallery-track" aria-label="스크린샷">
+        <li><button class="shot" type="button" data-caption="자유 커스텀: 부품 교체"><img src="../img/shot_02_customize.jpg" alt="소총과 부품 목록이 보이는 커스텀 화면" width="720" height="1280" loading="lazy"></button><p class="shot-caption">자유 커스텀</p></li>
+        <li><button class="shot" type="button" data-caption="정밀 조작: 화기 살펴보기"><img src="../img/shot_03_inspect.jpg" alt="소총을 가까이서 보는 살펴보기 화면" width="720" height="1280" loading="lazy"></button><p class="shot-caption">정밀 조작</p></li>
+        <li><button class="shot" type="button" data-caption="레인지 사격"><img src="../img/shot_01_range.jpg" alt="가늠자 너머로 표적을 보는 레인지 사격 화면" width="720" height="1280" loading="lazy"></button><p class="shot-caption">레인지 사격</p></li>
+        <li><button class="shot" type="button" data-caption="슈팅 매치 · 철판 표적 코스"><img src="../img/shot_05_match.webp" alt="철판 표적과 남은 표적 수가 보이는 슈팅 매치 화면" width="720" height="1280" loading="lazy"></button><p class="shot-caption">슈팅 매치</p></li>
+        <li><button class="shot" type="button" data-caption="나만의 작업실"><img src="../img/shot_04_workshop.jpg" alt="꾸며진 방과 총기 거치대가 있는 작업실 화면" width="720" height="1280" loading="lazy"></button><p class="shot-caption">나만의 작업실</p></li>
+      </ul>
+      <div class="gallery-nav">
+        <button class="icon-btn gallery-prev" type="button" aria-label="이전 스크린샷"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="icon-btn gallery-next" type="button" aria-label="다음 스크린샷"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
+    <dialog class="lightbox" id="lightbox" aria-label="스크린샷 보기">
+      <button class="icon-btn lb-prev" type="button" aria-label="이전 스크린샷"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <figure><img src="" alt=""><figcaption></figcaption></figure>
+      <button class="icon-btn lb-next" type="button" aria-label="다음 스크린샷"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="icon-btn lb-close" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </dialog>
   </section>
 
-  <section id="trailer" class="tile tile-dark-2" aria-labelledby="trailer-title">
-    <div class="wrap-text">
-      <h2 class="tile-heading" id="trailer-title">공식 트레일러</h2>
-      <p class="tile-lead">재생을 누르면 YouTube 플레이어를 불러옵니다.</p>
-      <div class="trailer-stage">
-        <button id="play-trailer" type="button" hidden><span>트레일러 재생</span></button>
+  <!-- 트레일러 -->
+  <section id="trailer" class="section section--alt" aria-labelledby="trailer-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Watch</p>
+        <h2 class="section-title" id="trailer-title">공식 트레일러</h2>
+      </div>
+      <div class="trailer-stage reveal">
+        <button class="trailer-play" id="play-trailer" type="button" hidden><span class="play-ring"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg></span>트레일러 재생</button>
         <template id="trailer-player">
           <iframe title="GUNTRA 공식 트레일러" src="https://www.youtube-nocookie.com/embed/UzmdtkDnJsk?autoplay=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
         </template>
       </div>
-      <p class="trailer-link"><a class="text-link-on-dark" href="https://www.youtube.com/watch?v=UzmdtkDnJsk">YouTube에서 트레일러 보기 ↗</a></p>
+      <div class="trailer-meta">
+        <span>재생을 누를 때만 YouTube 플레이어를 불러옵니다.</span>
+        <a class="link-arrow" href="https://www.youtube.com/watch?v=UzmdtkDnJsk">YouTube에서 보기 ↗</a>
+      </div>
     </div>
   </section>
 
-  <!-- 5 & 5-1. 하단 테스터 참여하기 + Google Play에서 받기 자리 (밝은 면 #ffffff) -->
-  <!-- REPLACE_PLAY_LINK: 출시 URL 확정 후 .button-pearl-play를 <a class="button-pearl-play" href="https://play.google.com/store/apps/details?id=..."> 로 교체하고 .badge 제거 -->
-  <section id="download" class="tile tile-light" aria-labelledby="download-title">
-    <div class="wrap-text cta-center">
-      <h2 class="tile-heading" id="download-title">비공개 테스트 참여</h2>
-      <p class="tile-lead">Google Play 정식 공개에 앞서 안드로이드 비공개 테스트를 진행 중입니다.</p>
-      <a class="button-hero" href="https://docs.google.com/forms/d/e/1FAIpQLSd_g0TYqJYqymUZRiBdtusYdHvaEfZB8yZcb4ejUIKklBAmbw/viewform" target="_blank" rel="noopener noreferrer">테스터 참여하기 ↗</a>
-      <p class="caption-note">안드로이드 폰 · Play 스토어 Gmail로 신청하면 비공개 테스트 링크를 보내 드립니다.</p>
-      <!-- 공개 출시 후 이 위치에 Google Play 스토어 링크를 추가합니다. -->
+  <!-- 최신 소식 -->
+  <section id="news" class="section" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="news-head reveal">
+        <div class="section-head">
+          <p class="eyebrow">News</p>
+          <h2 class="section-title" id="news-title">최신 테스트 업데이트</h2>
+          <p class="section-lead">최근 비공개 테스트 빌드에서 달라진 점입니다.</p>
+        </div>
+        <a class="link-arrow" href="updates.html">전체 업데이트 →</a>
+      </div>
+      <ul class="news-grid reveal" id="news-list" data-src="updates.html" data-latest="최신" data-more="자세히 보기">
+        <li><a class="news-card" href="updates.html#rc48"><p class="news-ver"><strong>rc48</strong><span class="news-latest">최신</span></p><p class="news-status">Google Play 비공개 테스트 배포 중 · 최신 버전</p><p class="news-text">오버드라이브: 호라이즌 배경을 정리해 땅에는 적만 있어요. 하늘 적은 더 멀리, 더 진하게 떠요. 저격 적이 커지고 하늘을 날아요…</p><span class="news-more">자세히 보기 →</span></a></li>
+        <li><a class="news-card" href="updates.html#rc47"><p class="news-ver"><strong>rc47</strong></p><p class="news-status">Google Play 비공개 테스트 버전(rc48로 대체됨)</p><p class="news-text">슈팅매치가 1초마다 멈칫하지 않아요. 경기장이 가벼워졌어요.</p><span class="news-more">자세히 보기 →</span></a></li>
+        <li><a class="news-card" href="updates.html#rc46"><p class="news-ver"><strong>rc46</strong></p><p class="news-status">Google Play 비공개 테스트 버전(rc47로 대체됨)</p><p class="news-text">오버드라이브: 3-2-1 카운트다운이 없어졌어요. 판이 포탈 안에서 시작하고 그 통로가 로딩이에요.</p><span class="news-more">자세히 보기 →</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 커뮤니티 -->
+  <section id="community" class="section section--alt" aria-labelledby="community-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Community</p>
+        <h2 class="section-title" id="community-title">함께 만들어 가요</h2>
+        <p class="section-lead">개발 소식을 받아 보고, 의견을 나누고, 다른 테스터와 만나 보세요.</p>
+      </div>
+      <div class="community">
+        <a class="community-card community-card--discord reveal" href="https://discord.gg/Ma7asUsScs" target="_blank" rel="noopener noreferrer">
+          <svg class="c-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><circle cx="9" cy="10.5" r="1" fill="currentColor"/><circle cx="15" cy="10.5" r="1" fill="currentColor"/></svg>
+          <h3>Discord</h3>
+          <p>개발팀, 다른 테스터와 이야기하고 빌드마다 의견을 나눠 주세요.</p>
+          <span class="c-cta">Discord 참여하기 ↗</span>
+        </a>
+        <a class="community-card community-card--youtube reveal reveal-d1" href="https://www.youtube.com/@jrbworks" target="_blank" rel="noopener noreferrer">
+          <svg class="c-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg>
+          <h3>YouTube</h3>
+          <p>JRB WORKS 채널에서 GUNTRA 트레일러를 볼 수 있습니다.</p>
+          <span class="c-cta">채널 방문하기 ↗</span>
+        </a>
+      </div>
+      <p class="community-note reveal">버그를 찾으셨나요? 게임 버전, 기기, 안드로이드 버전과 함께 <a href="mailto:jawsrawboy@gmail.com?subject=GUNTRA%20%EB%B2%84%EA%B7%B8%20%EC%A0%9C%EB%B3%B4">이메일로 알려 주세요</a>.</p>
+    </div>
+  </section>
+
+  <!-- 비공개 테스트 참여 -->
+  <!-- REPLACE_PLAY_LINK: 출시 URL 확정 후 테스터 버튼 옆에 Google Play 버튼을 추가합니다. -->
+  <section id="download" class="cta-final" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Closed test</p>
+        <h2 class="section-title" id="download-title">비공개 테스트 참여</h2>
+        <p class="section-lead">Google Play 정식 공개에 앞서 안드로이드 비공개 테스트를 진행 중입니다.</p>
+      </div>
+      <ol class="steps">
+        <li class="reveal">안드로이드 폰에서 Google Play에 쓰는 Gmail 주소로 테스터 신청서를 작성하세요.</li>
+        <li class="reveal reveal-d1">초대 메일이 오면 같은 Google 계정으로 비공개 테스트 링크를 여세요.</li>
+        <li class="reveal reveal-d2">테스트에 참여한 뒤 Google Play에서 GUNTRA를 설치하세요.</li>
+      </ol>
+      <a class="btn btn--lg" href="https://docs.google.com/forms/d/e/1FAIpQLSd_g0TYqJYqymUZRiBdtusYdHvaEfZB8yZcb4ejUIKklBAmbw/viewform" target="_blank" rel="noopener noreferrer">테스터 참여하기 <span aria-hidden="true">↗</span></a>
+      <p class="cta-note">안드로이드 폰 전용 · 설치가 궁금하다면 <a href="faq.html">FAQ</a>를 확인하세요.</p>
     </div>
   </section>
 </main>
 
-<!-- 6. 하단 (#f5f5f7) -->
 <footer class="site-bottom">
-  <div class="site-container">
-    <nav aria-label="하단 메뉴">
-      <a href="index.html">홈</a><a href="guide.html">게임 가이드</a><a href="updates.html">업데이트</a><a href="faq.html">FAQ</a><a href="privacy/index.html">개인정보처리방침</a>
-      <a href="mailto:jawsrawboy@gmail.com">이메일 문의</a><a href="https://www.youtube.com/@jrbworks">YouTube 채널</a><a href="https://discord.gg/Ma7asUsScs" target="_blank" rel="noopener noreferrer">Discord 참여하기</a>
+  <div class="site-container footer-grid">
+    <div class="footer-brand">
+      <a class="site-brand" href="../ko/index.html" aria-label="GUNTRA 홈"><img src="../img/icon.png" alt="" width="32" height="32"><span>GUNTRA</span></a>
+      <p>모으고, 꾸미고, 사격장에서 기록에 도전하세요.</p>
+      <div class="social-row" role="group" aria-label="GUNTRA 소셜 미디어">
+        <a href="https://discord.gg/Ma7asUsScs" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><circle cx="9" cy="10.5" r="1" fill="currentColor"/><circle cx="15" cy="10.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.youtube.com/@jrbworks" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a>
+        <a href="mailto:jawsrawboy@gmail.com" aria-label="이메일 문의"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+      </div>
+    </div>
+    <nav class="footer-col" aria-label="하단 메뉴">
+      <h2>게임</h2>
+      <ul><li><a href="../ko/index.html">홈</a></li><li><a href="../ko/guide.html">게임 가이드</a></li><li><a href="../ko/updates.html">업데이트</a></li><li><a href="../ko/faq.html">FAQ</a></li><li><a href="../ko/privacy/index.html">개인정보처리방침</a></li></ul>
     </nav>
-    <p>© JRB WORKS</p>
+    <div class="footer-col">
+      <h2>커뮤니티</h2>
+      <ul><li><a href="https://discord.gg/Ma7asUsScs" target="_blank" rel="noopener noreferrer">Discord</a></li><li><a href="https://www.youtube.com/@jrbworks" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSd_g0TYqJYqymUZRiBdtusYdHvaEfZB8yZcb4ejUIKklBAmbw/viewform" target="_blank" rel="noopener noreferrer">테스터 참여하기</a></li><li><a href="mailto:jawsrawboy@gmail.com">이메일 문의</a></li></ul>
+    </div>
+  </div>
+  <div class="site-container footer-legal">
+    <p>© 2026 JRB WORKS</p>
+    <p>Android 비공개 테스트 중 · PC 추후 공개</p>
   </div>
 </footer>
 
-<script>
-  const trailerButton = document.getElementById('play-trailer');
-  const trailerTemplate = document.getElementById('trailer-player');
-  trailerButton.hidden = false;
-  trailerButton.addEventListener('click', () => {
-    const player = trailerTemplate.content.querySelector('iframe').cloneNode();
-    trailerButton.replaceWith(player);
-    player.focus();
-  });
-</script>
+<script src="../home.js" defer></script>
 </body>
 </html>

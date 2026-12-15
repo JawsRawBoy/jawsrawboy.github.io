@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0b">
 <meta name="description" content="GUNTRA 안드로이드 비공개 테스트의 rc33 이후 변경 사항과 알려진 문제입니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GUNTRA">
@@ -18,24 +19,28 @@
 <link rel="icon" type="image/png" href="../img/icon.png">
 <link rel="stylesheet" href="../site.css">
 <title>GUNTRA — 테스트 업데이트</title>
+<script src="../site.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main">본문 바로가기</a>
 <header class="site-header">
   <div class="site-container site-bar">
-    <a class="site-brand" href="index.html"><img src="../img/icon.png" alt="" width="24" height="24">GUNTRA</a>
-    <span class="site-lang" role="group" aria-label="언어 / Language"><a href="../updates.html" lang="en" hreflang="en">EN</a><a href="updates.html" lang="ko" hreflang="ko" aria-current="true">KO</a></span>
-    <nav class="site-menu" aria-label="주요 메뉴">
-      <a href="index.html">홈</a><a href="guide.html">게임 가이드</a><a href="updates.html" aria-current="page">업데이트</a><a href="faq.html">FAQ</a><a href="privacy/index.html">개인정보처리방침</a>
+    <a class="site-brand" href="../ko/index.html" aria-label="GUNTRA 홈"><img src="../img/icon.png" alt="" width="32" height="32"><span>GUNTRA</span></a>
+    <nav class="site-menu" id="site-menu" aria-label="주요 메뉴">
+      <a href="../ko/index.html">홈</a><a href="../ko/guide.html">게임 가이드</a><a href="../ko/updates.html" aria-current="page">업데이트</a><a href="../ko/faq.html">FAQ</a><a href="../ko/privacy/index.html">개인정보처리방침</a>
     </nav>
+    <span class="site-lang" role="group" aria-label="언어 / Language"><a href="../updates.html" lang="en" hreflang="en">EN</a><a href="../ko/updates.html" lang="ko" hreflang="ko" aria-current="true">KO</a></span>
+    <a class="site-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSd_g0TYqJYqymUZRiBdtusYdHvaEfZB8yZcb4ejUIKklBAmbw/viewform" target="_blank" rel="noopener noreferrer">테스터 신청</a>
+    <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden><svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">메뉴</span></button>
   </div>
 </header>
-<main>
+<main id="main">
   <section class="info-hero"><div class="site-container">
     <h1>테스트 업데이트</h1>
     <p>rc33 이후의 변경 사항과 알려진 문제입니다. 설치는 초대 메일의 안내를 따르세요.</p>
   </div></section>
   <div class="info-body"><div class="site-container">
-    <article class="info-card">
+    <article class="info-card" id="rc48">
       <h2>rc48</h2>
       <p class="build-status">Google Play 비공개 테스트 배포 중 · 최신 버전</p>
       <ul>
@@ -48,7 +53,7 @@
         <li>알려진 문제: 소총 1종에 배율경과 받침대를 달면 다른 조준경과 겹쳐요. 중간보스 근처에서 조준하면 보스 일부가 잘릴 수 있어요.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc47">
       <h2>rc47</h2>
       <p class="build-status">Google Play 비공개 테스트 버전(rc48로 대체됨)</p>
       <ul>
@@ -60,7 +65,7 @@
         <li>알려진 문제: 앱 시작에 아직 약 13초 걸려요.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc46">
       <h2>rc46</h2>
       <p class="build-status">Google Play 비공개 테스트 버전(rc47로 대체됨)</p>
       <ul>
@@ -71,7 +76,7 @@
         <li>알려진 문제: 보호막 수정 적은 등장하자마자 보호막이 깨져요. 총 1종의 레일 부품이 겹칠 수 있어요.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc45">
       <h2>rc45</h2>
       <p class="build-status">Google Play 비공개 테스트 버전(rc46으로 대체됨)</p>
       <ul>
@@ -83,7 +88,7 @@
         <li>알려진 문제: 보호막 수정 적은 등장하자마자 보호막이 깨져요. 총 1종의 레일 부품이 겹칠 수 있어요.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc44">
       <h2>rc44</h2>
       <p class="build-status">Google Play 비공개 테스트 버전(rc45로 대체됨)</p>
       <ul>
@@ -99,7 +104,7 @@
       <p class="build-status">Google Play 비공개 테스트 버전(rc44로 대체됨)</p>
       <p>핫픽스: 체험 총 창에 아케이드 키가 더 이상 보이지 않아요. 게임 내용은 rc43과 같습니다.</p>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc43">
       <h2>rc43</h2>
       <p class="build-status">Google Play 비공개 테스트 버전(rc43.1로 대체됨)</p>
       <ul>
@@ -111,7 +116,7 @@
         <li>총·부품 품질 개선과 모양 수정, 총 각인의 실제 상표 제거. 라이트 테마에서 홈 방이 낮처럼 밝아져요.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc42">
       <h2>rc42</h2>
       <p class="build-status">Google Play 비공개 테스트 버전(rc43으로 대체됨)</p>
       <ul>
@@ -122,7 +127,7 @@
         <li>권총 1종의 레일 부착물 제거.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc41">
       <h2>rc41</h2>
       <p class="build-status">Google Play 비공개 테스트 버전(rc42로 대체됨)</p>
       <ul>
@@ -132,7 +137,7 @@
         <li>색상 부품을 달아도 기본 부품이 안쪽에 겹쳐 보이지 않아요.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc40">
       <h2>rc40</h2>
       <p class="build-status">Google Play 비공개 테스트 버전(rc41로 대체됨)</p>
       <ul>
@@ -143,7 +148,7 @@
         <li>알려진 문제: 보급 상품 창이 뒤로 가기로 닫히지 않아요(바깥을 눌러 주세요).</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc39">
       <h2>rc39</h2>
       <p class="build-status">테스터용으로 배포(rc40으로 대체됨)</p>
       <ul>
@@ -155,7 +160,7 @@
         <li>알려진 문제: GT-19에는 아직 라이트를 달 수 없습니다. 앱을 켠 뒤 처음 누른 뒤로 가기 한 번은 반응하지 않을 수 있습니다.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc38">
       <h2>rc38</h2>
       <p class="build-status">Google Play 비공개 테스트 버전(새 버전으로 대체됨)</p>
       <ul>
@@ -166,17 +171,17 @@
         <li>슈팅 매치에서 맞힌 구역이 채워져 보이도록 명중 표시를 개선했습니다.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc37">
       <h2>rc37</h2>
       <p class="build-status">Google Play 비공개 테스트 버전(rc38로 대체됨)</p>
       <p>rc36에서 사격장의 재장전·재정렬 같은 버튼이 사라지던 문제를 고쳤습니다. 게임 내용은 rc36과 같습니다.</p>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc36">
       <h2>rc36</h2>
       <p class="build-status">테스터용으로 배포 · 사격 버튼이 사라지는 문제가 있었습니다(rc37에서 수정)</p>
       <p>rc35에서 안드로이드 앱이 시작되지 않는 문제를 수정했습니다. 게임 내용은 rc35와 같습니다.</p>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc35">
       <h2>rc35</h2>
       <p class="build-status">테스터용으로 배포 · 앱 시작 오류가 알려져 있습니다.</p>
       <ul>
@@ -184,12 +189,12 @@
         <li>휴대폰의 작업대 탭과 부품 이동 화면을 다듬고, 태블릿의 사격장 환경 선택 화면을 개선했습니다.</li>
       </ul>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc34">
       <h2>rc34</h2>
       <p class="build-status">테스터용으로 배포</p>
       <p>게임에 포함된 부품 데이터를 정리했습니다. 이전 버전의 저장 기록이 이어지는지는 태블릿에서 확인 중입니다.</p>
     </article>
-    <article class="info-card">
+    <article class="info-card" id="rc33">
       <h2>rc33</h2>
       <p class="build-status">Google Play 비공개 테스트 버전</p>
       <ul>
@@ -201,12 +206,28 @@
   </div></div>
 </main>
 <footer class="site-bottom">
-  <div class="site-container">
-    <nav aria-label="하단 메뉴">
-      <a href="index.html">홈</a><a href="guide.html">게임 가이드</a><a href="updates.html">업데이트</a><a href="faq.html">FAQ</a><a href="privacy/index.html">개인정보처리방침</a>
-      <a href="mailto:jawsrawboy@gmail.com">이메일 문의</a><a href="https://www.youtube.com/@jrbworks">YouTube 채널</a>
+  <div class="site-container footer-grid">
+    <div class="footer-brand">
+      <a class="site-brand" href="../ko/index.html" aria-label="GUNTRA 홈"><img src="../img/icon.png" alt="" width="32" height="32"><span>GUNTRA</span></a>
+      <p>모으고, 꾸미고, 사격장에서 기록에 도전하세요.</p>
+      <div class="social-row" role="group" aria-label="GUNTRA 소셜 미디어">
+        <a href="https://discord.gg/Ma7asUsScs" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><circle cx="9" cy="10.5" r="1" fill="currentColor"/><circle cx="15" cy="10.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.youtube.com/@jrbworks" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a>
+        <a href="mailto:jawsrawboy@gmail.com" aria-label="이메일 문의"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+      </div>
+    </div>
+    <nav class="footer-col" aria-label="하단 메뉴">
+      <h2>게임</h2>
+      <ul><li><a href="../ko/index.html">홈</a></li><li><a href="../ko/guide.html">게임 가이드</a></li><li><a href="../ko/updates.html">업데이트</a></li><li><a href="../ko/faq.html">FAQ</a></li><li><a href="../ko/privacy/index.html">개인정보처리방침</a></li></ul>
     </nav>
-    <p>© JRB WORKS</p>
+    <div class="footer-col">
+      <h2>커뮤니티</h2>
+      <ul><li><a href="https://discord.gg/Ma7asUsScs" target="_blank" rel="noopener noreferrer">Discord</a></li><li><a href="https://www.youtube.com/@jrbworks" target="_blank" rel="noopener noreferrer">YouTube</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSd_g0TYqJYqymUZRiBdtusYdHvaEfZB8yZcb4ejUIKklBAmbw/viewform" target="_blank" rel="noopener noreferrer">테스터 참여하기</a></li><li><a href="mailto:jawsrawboy@gmail.com">이메일 문의</a></li></ul>
+    </div>
+  </div>
+  <div class="site-container footer-legal">
+    <p>© 2026 JRB WORKS</p>
+    <p>Android 비공개 테스트 중 · PC 추후 공개</p>
   </div>
 </footer>
 </body>
